@@ -5,6 +5,7 @@
 <title>Word Quest – เรียนคำศัพท์อังกฤษ CEFR</title>
 <meta name="claude:search" content="แอปเรียนคำศัพท์ภาษาอังกฤษแบบควิซ แบ่งระดับ A1 A2 B1 B2 ตามกรอบ CEFR และแบ่งเป็นหมวดหมู่ ดูภาพการ์ตูนแล้วเลือกคำตอบ 4 ตัวเลือก มีปุ่มคำใบ้และคะแนน คล้ายแอปเกมเรียนภาษา">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e9777a'/%3E%3Cpath d='M16 10C13 8 10 8 7 9v14c3-1 6-1 9 1 3-2 6-2 9-1V9c-3-1-6-1-9 1z' fill='white' stroke='%231a1a1a' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M16 10v14' stroke='%231a1a1a' stroke-width='1.6'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#ffffff;--sky:#ffffff;--card:#f3efe6;--ink:#2b2420;--mute:#7a716b;--or:#eba73b;--red:#c8283c;--br:#7a4a2e;--dk:#3b2a26;--ok:#2e9d5b;--line:#e3ddd2;--track:#dcdde2;
@@ -73,6 +74,7 @@ h1{font-weight:700;letter-spacing:-.3px}
 .btn{background:var(--or);color:#fff;border-bottom:5px solid #cf5f63}.btn.alt{background:#fff;border:2px solid var(--or);color:var(--or);box-shadow:none}
 .tag{background:linear-gradient(#fde4e2,#fff4f1 62%,#f6c6c4 62%)}.hill{background:#f3a6a8}
 .hinttxt{color:#b04a55}
+h1{display:flex;align-items:center;gap:10px}
 </style>
 </head>
 <body>
@@ -118,7 +120,7 @@ const $=s=>document.getElementById(s),app=$("app");
 const shuf=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[a[k],a[j]]=[a[j],a[k]]}return a};
 function best(k,v){try{if(v!==undefined){const o=+localStorage.getItem("b:"+k)||0;if(v>o)localStorage.setItem("b:"+k,v);return}return +localStorage.getItem("b:"+k)||0}catch(e){return 0}}
 function home(){
- app.innerHTML=`<h1>🍊 Word Quest</h1><p class="sub">เรียนคำศัพท์อังกฤษตามกรอบ CEFR · ดูภาพแล้วเลือกคำตอบ</p>
+ app.innerHTML=`<h1><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path d="M16 8C12 5 7 5 3 6v19c4-1 9-1 13 2 4-3 9-3 13-2V6c-4-1-9-1-13 2z" fill="#fde4e2" stroke="#1a1a1a" stroke-width="2" stroke-linejoin="round"/><path d="M16 8v19" stroke="#1a1a1a" stroke-width="2"/><path d="M7 11q4 0 6 1M7 16q4 0 6 1M19 12q2-1 6-1M19 17q2-1 6-1" stroke="#e9777a" stroke-width="2" stroke-linecap="round" fill="none"/></svg>Word Quest</h1><p class="sub">เรียนคำศัพท์อังกฤษตามกรอบ CEFR · ดูภาพแล้วเลือกคำตอบ</p>
  <div class="tabs">${Object.keys(D).map(l=>`<button class="tab ${l==lv?"on":""}" data-l="${l}">${l}<small>${NAMES[l]}</small></button>`).join("")}</div>
  <div class="grid">${Object.entries(D[lv]).map(([c,w])=>`<button class="cat" data-c="${c}"><span class="e">${w[0][1]}</span>${c}<br><small>${w.length} คำ${best(lv+c)?" · สูงสุด "+best(lv+c):""}</small></button>`).join("")}
  <button class="cat" data-c="*"><span class="e">🎲</span>ผสมทุกหมวด<br><small>สุ่ม 10 คำ</small></button></div>`;
