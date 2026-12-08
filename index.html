@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>Word Quest – เรียนคำศัพท์อังกฤษ CEFR</title>
+<meta name="claude:search" content="แอปเรียนคำศัพท์ภาษาอังกฤษแบบควิซ แบ่งระดับ A1 A2 B1 B2 ตามกรอบ CEFR และแบ่งเป็นหมวดหมู่ ดูภาพการ์ตูนแล้วเลือกคำตอบ 4 ตัวเลือก มีปุ่มคำใบ้และคะแนน คล้ายแอปเกมเรียนภาษา">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffffff;--sky:#ffffff;--card:#f3efe6;--ink:#2b2420;--mute:#7a716b;--or:#eba73b;--red:#c8283c;--br:#7a4a2e;--dk:#3b2a26;--ok:#2e9d5b;--line:#e3ddd2;--track:#dcdde2;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sky:#243247;--bg:#171a22;--card:#262a35;--ink:#f3eee6;--mute:#a9a39b;--line:#3a3f4d;--track:#3a3f4d}}
+:root[data-theme="dark"]{--sky:#243247;--bg:#171a22;--card:#262a35;--ink:#f3eee6;--mute:#a9a39b;--line:#3a3f4d;--track:#3a3f4d}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(var(--sky),var(--bg) 340px) no-repeat,var(--bg);color:var(--ink);font-family:'IBM Plex Sans Thai',system-ui,sans-serif;min-height:100vh}
+#app{max-width:560px;margin:0 auto;padding:16px}
+h1{font-size:26px;margin:8px 0 2px}.sub{color:var(--mute);margin:0 0 16px;font-size:14px}
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+.tab{flex:1;padding:12px 0;border-radius:14px;border:0;box-shadow:0 3px 0 rgba(0,0,0,.13);background:var(--card);color:var(--ink);font:700 16px inherit;font-family:inherit;cursor:pointer}
+.tab small{display:block;font-weight:400;font-size:11px;color:var(--mute)}
+.tab.on{background:var(--or);border-color:var(--or);color:#2b2420}.tab.on small{color:#4a3a20}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cat{background:var(--card);border:0;box-shadow:0 4px 0 rgba(0,0,0,.12),0 8px 14px rgba(60,50,30,.07);border-radius:18px;padding:16px 10px;text-align:center;cursor:pointer;font-family:inherit;color:var(--ink);font-size:15px;font-weight:600}
+.cat .e{font-size:40px;display:block;margin-bottom:6px}.cat small{color:var(--mute);font-weight:400}
+.cat:active{transform:translateY(2px)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.back{background:none;border:0;color:var(--mute);font:600 15px inherit;font-family:inherit;cursor:pointer;padding:6px 0}
+.pill{background:var(--card);border:0;box-shadow:0 2px 0 rgba(0,0,0,.12);border-radius:99px;padding:4px 12px;font-weight:700;font-size:14px}
+.stage{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:190px;padding:8px 4px}
+.tag{position:relative;overflow:hidden;width:170px;height:170px;border:3px solid #3b2a26;border-radius:24px 30px 22px 28px;background:linear-gradient(#9fd3ee,#dff3f8 62%,#bfe39a 62%);transform:rotate(-2deg);box-shadow:0 6px 0 rgba(59,42,38,.18)}.cl{position:absolute;background:#fff;border-radius:99px;opacity:.92;height:16px}.c1{width:50px;top:18px;left:14px}.c2{width:36px;top:38px;right:16px}.hill{position:absolute;left:-10%;right:-10%;bottom:-34px;height:64px;background:#8fcb6f;border-radius:50% 50% 0 0;z-index:1}
+.tag .em svg{display:block;margin:0 auto;width:124px;height:124px}.tag .em{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-size:76px;line-height:1;z-index:2;filter:drop-shadow(0 4px 2px rgba(60,80,40,.35))}
+.bar{height:8px;margin-top:6px;background:repeating-linear-gradient(90deg,#2b2420 0 2px,transparent 2px 4px,#2b2420 4px 5px,transparent 5px 8px)}
+.hint{background:var(--or);color:#2b2420;border:0;border-bottom:4px solid #c88a22;border-radius:12px;padding:10px 14px;font:700 15px inherit;font-family:inherit;cursor:pointer}
+.hint:disabled{opacity:.5}
+.hinttxt{text-align:center;min-height:24px;font-weight:600;color:var(--br);margin:2px 0 8px}
+.prog{height:14px;background:var(--track);border-radius:99px;overflow:hidden;margin-bottom:18px}
+.prog i{display:block;height:100%;background:var(--or);border-radius:99px;transition:width .3s}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{display:flex;align-items:center;gap:12px;padding:14px 12px;background:var(--card);border:0;box-shadow:0 4px 0 rgba(0,0,0,.12),0 8px 14px rgba(60,50,30,.07);border-radius:18px;font:600 17px inherit;font-family:inherit;color:var(--ink);cursor:pointer;text-align:left;min-height:68px}
+.opt b{flex:none;width:38px;height:38px;border-radius:11px;color:#fff;display:grid;place-items:center;font-size:18px}
+.opt:nth-child(1) b{background:var(--or)}.opt:nth-child(2) b{background:var(--red)}.opt:nth-child(3) b{background:var(--br)}.opt:nth-child(4) b{background:var(--dk)}
+.opt.right{background:#d7f2e1;box-shadow:0 4px 0 var(--ok);color:#12402a}.opt.wrong{background:#fadadf;box-shadow:0 4px 0 var(--red);color:#5a1420}
+.res{text-align:center;padding-top:30px}.res .big{font-size:80px}.res h2{font-size:34px;margin:6px 0}
+.btn{display:block;width:100%;margin-top:12px;padding:14px;border-radius:14px;border:0;border-bottom:5px solid #c88a22;background:var(--or);color:#2b2420;font:700 17px inherit;font-family:inherit;cursor:pointer}
+.btn.alt{background:var(--card);border:0;box-shadow:0 4px 0 rgba(0,0,0,.13);color:var(--ink)}
+@media(max-width:420px){.tag{width:140px;height:140px}.tag .em{font-size:56px}.opt{font-size:15px}}
+@media (orientation:landscape) and (min-width:640px){
+#app{max-width:1000px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.grid{grid-template-columns:repeat(4,1fr)}
+#app:has(.opts){display:grid;grid-template-columns:minmax(220px,.9fr) 1.3fr;column-gap:28px;align-content:start}
+#app:has(.opts) .top{grid-column:1/-1;grid-row:1}
+#app:has(.opts) .prog{grid-column:1/-1;grid-row:2}
+#app:has(.opts) .stage{grid-column:1;grid-row:3;flex-direction:column;justify-content:center;min-height:0}
+#app:has(.opts) .hinttxt{grid-column:1;grid-row:4}
+#app:has(.opts) .opts{grid-column:2;grid-row:3/5;align-content:center}
+.opt{min-height:84px;font-size:19px}
+}
+@media (orientation:landscape) and (max-height:520px){
+h1{font-size:20px;margin:0}.sub{margin-bottom:8px}.tag{width:120px;height:120px}.tag .em svg{width:92px;height:92px}.tag .em{font-size:50px;bottom:10px}.opt{min-height:56px;padding:8px 10px;font-size:16px}.prog{margin-bottom:10px}.hint{padding:8px 12px;font-size:14px}.cat{padding:10px 6px}.cat .e{font-size:28px;margin-bottom:2px}.res{padding-top:8px}.res .big{font-size:52px}.res h2{font-size:26px}.btn{margin-top:8px;padding:10px}.stage{padding:0}
+}
+/* white + coral theme */
+:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--bg:#fff;--sky:#fff;--card:#fff1ef;--ink:#1a1a1a;--mute:#8c7a79;--or:#e9777a;--red:#d9585f;--br:#b04a55;--dk:#1a1a1a;--line:#e9777a;--track:#f3d9d8;color-scheme:light}
+body{background:#fff}
+h1{font-weight:700;letter-spacing:-.3px}
+.sub{color:#555;padding-bottom:10px;border-bottom:2px dotted #1a1a1a;margin-bottom:18px}
+.tab{background:#fff;border:2px solid var(--or);box-shadow:none;color:var(--or)}.tab small{color:var(--mute)}.tab.on{background:var(--or);color:#fff}.tab.on small{color:#fff}
+.cat,.opt{background:var(--card);border:2px solid var(--or);box-shadow:none;border-radius:16px}
+.cat:active,.opt:active{background:#fde0de}
+.pill{background:#fff;border:2px solid var(--or);box-shadow:none;color:var(--or)}
+.hint{background:var(--or);color:#fff;border-bottom:4px solid #cf5f63}
+.opt.right{background:#dff3e6;border-color:var(--ok);box-shadow:none}.opt.wrong{background:#fadadf;border-color:#d9585f;box-shadow:none}
+.btn{background:var(--or);color:#fff;border-bottom:5px solid #cf5f63}.btn.alt{background:#fff;border:2px solid var(--or);color:var(--or);box-shadow:none}
+.tag{background:linear-gradient(#fde4e2,#fff4f1 62%,#f6c6c4 62%)}.hill{background:#f3a6a8}
+.hinttxt{color:#b04a55}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const D={
+A1:{"อาหาร":[["apple","🍎","แอปเปิล"],["bread","🍞","ขนมปัง"],["milk","🥛","นม"],["egg","🥚","ไข่"],["cheese","🧀","ชีส"],["banana","🍌","กล้วย"]],
+"สัตว์":[["cat","🐱","แมว"],["dog","🐶","สุนัข"],["fish","🐟","ปลา"],["bird","🐦","นก"],["horse","🐴","ม้า"],["cow","🐮","วัว"]],
+"ของในบ้าน":[["bed","🛏️","เตียง"],["door","🚪","ประตู"],["chair","🪑","เก้าอี้"],["key","🔑","กุญแจ"],["clock","🕒","นาฬิกา"],["lamp","💡","โคมไฟ"]],
+"การเดินทาง":[["car","🚗","รถยนต์"],["bus","🚌","รถบัส"],["bike","🚲","จักรยาน"],["train","🚆","รถไฟ"],["plane","✈️","เครื่องบิน"],["boat","⛵","เรือ"]]},
+A2:{"ช้อปปิ้ง":[["basket","🧺","ตะกร้า"],["receipt","🧾","ใบเสร็จ"],["wallet","👛","กระเป๋าเงิน"],["coin","🪙","เหรียญ"],["gift","🎁","ของขวัญ"],["cart","🛒","รถเข็น"]],
+"สภาพอากาศ":[["rainy","🌧️","ฝนตก"],["snowy","❄️","หิมะตก"],["windy","🌬️","ลมแรง"],["cloudy","☁️","มีเมฆมาก"],["storm","⛈️","พายุ"],["rainbow","🌈","รุ้งกินน้ำ"]],
+"สุขภาพ":[["medicine","💊","ยา"],["doctor","🩺","หมอ"],["bandage","🩹","พลาสเตอร์"],["thermometer","🌡️","ปรอทวัดไข้"],["tooth","🦷","ฟัน"],["hospital","🏥","โรงพยาบาล"]],
+"งานอดิเรก":[["guitar","🎸","กีตาร์"],["camera","📷","กล้องถ่ายรูป"],["painting","🎨","การวาดภาพ"],["chess","♟️","หมากรุก"],["fishing","🎣","ตกปลา"],["camping","⛺","ตั้งแคมป์"]]},
+B1:{"การท่องเที่ยว":[["passport","🛂","หนังสือเดินทาง"],["luggage","🧳","กระเป๋าเดินทาง"],["map","🗺️","แผนที่"],["ticket","🎫","ตั๋ว"],["compass","🧭","เข็มทิศ"],["backpack","🎒","เป้สะพายหลัง"]],
+"เทคโนโลยี":[["laptop","💻","แล็ปท็อป"],["battery","🔋","แบตเตอรี่"],["charger","🔌","ที่ชาร์จ"],["keyboard","⌨️","คีย์บอร์ด"],["satellite","🛰️","ดาวเทียม"],["microscope","🔬","กล้องจุลทรรศน์"]],
+"ที่ทำงาน":[["briefcase","💼","กระเป๋าเอกสาร"],["calendar","📅","ปฏิทิน"],["printer","🖨️","เครื่องพิมพ์"],["envelope","✉️","ซองจดหมาย"],["clipboard","📋","คลิปบอร์ด"],["scissors","✂️","กรรไกร"]]},
+B2:{"วิทยาศาสตร์":[["telescope","🔭","กล้องโทรทรรศน์"],["magnet","🧲","แม่เหล็ก"],["atom","⚛️","อะตอม"],["volcano","🌋","ภูเขาไฟ"],["hourglass","⌛","นาฬิกาทราย"],["DNA","🧬","ดีเอ็นเอ"]],
+"สิ่งแวดล้อม":[["recycling","♻️","การรีไซเคิล"],["glacier","🏔️","ธารน้ำแข็ง"],["desert","🏜️","ทะเลทราย"],["sunlight","☀️","แสงอาทิตย์"],["landfill","🗑️","หลุมฝังกลบ"],["seedling","🌱","กล้าไม้"]],
+"สังคมและกฎหมาย":[["justice","⚖️","ความยุติธรรม"],["ballot","🗳️","บัตรเลือกตั้ง"],["megaphone","📣","โทรโข่ง"],["trophy","🏆","ถ้วยรางวัล"],["anchor","⚓","สมอเรือ"],["shield","🛡️","โล่"]]}};
+const K='stroke="#4a3028" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+const F=(x,y)=>`<circle cx="${x-12}" cy="${y}" r="3.6" fill="#4a3028"/><circle cx="${x+12}" cy="${y}" r="3.6" fill="#4a3028"/><ellipse cx="${x-19}" cy="${y+7}" rx="6" ry="4" fill="#ff9bb0" opacity=".75"/><ellipse cx="${x+19}" cy="${y+7}" rx="6" ry="4" fill="#ff9bb0" opacity=".75"/><path d="M${x-4} ${y+6}q4 4 8 0" fill="none" ${K}/>`;
+const S=b=>`<svg viewBox="0 0 120 120"><ellipse cx="60" cy="112" rx="34" ry="6" fill="#9d8bb8" opacity=".3"/>${b}</svg>`;
+const An=(c,bk,fr="")=>S(`${bk}<ellipse cx="60" cy="86" rx="30" ry="26" fill="${c}" ${K}/><ellipse cx="60" cy="94" rx="16" ry="14" fill="#fff8ee"/><ellipse cx="60" cy="52" rx="35" ry="29" fill="${c}" ${K}/>${F(60,56)}${fr}`);
+const P=(d,f,x,y)=>`<path d="${d}" fill="${f}" ${K}/>`+F(x,y);
+const ART={
+cat:An("#c9d1e0",`<path d="M30 38L34 12L54 28Z" fill="#c9d1e0" ${K}/><path d="M90 38L86 12L66 28Z" fill="#c9d1e0" ${K}/>`,`<path d="M30 60h-12M30 66l-11 4M90 60h12M90 66l11 4" ${K} stroke-width="2" fill="none"/>`),
+dog:An("#f4c47e",`<ellipse cx="25" cy="52" rx="9" ry="20" fill="#c98a3d" ${K}/><ellipse cx="95" cy="52" rx="9" ry="20" fill="#c98a3d" ${K}/>`,`<path d="M57 63q3 9 6 0z" fill="#ff8fa3"/>`),
+bird:An("#ffe066","",`<path d="M54 64h12l-6 8z" fill="#ff9f43" ${K}/><path d="M52 24q8-16 16 0" fill="none" ${K}/>`),
+horse:An("#d9a066",`<path d="M32 36L34 14L50 26Z" fill="#d9a066" ${K}/><path d="M88 36L86 14L70 26Z" fill="#d9a066" ${K}/>`,`<path d="M50 26q10-14 20 0" fill="#7a4a2a" ${K}/>`),
+cow:An("#fffaf2",`<ellipse cx="24" cy="46" rx="11" ry="7" fill="#fffaf2" transform="rotate(-20 24 46)" ${K}/><ellipse cx="96" cy="46" rx="11" ry="7" fill="#fffaf2" transform="rotate(20 96 46)" ${K}/><path d="M38 28q-8-12 0-18M82 28q8-12 0-18" fill="none" ${K}/>`,`<ellipse cx="40" cy="40" rx="9" ry="7" fill="#4a3028"/>`),
+fish:S(`<path d="M88 60L112 40V80Z" fill="#6bb6dd" ${K}/><ellipse cx="56" cy="60" rx="38" ry="28" fill="#8fd0ee" ${K}/><path d="M44 34q10-14 24 0" fill="#6bb6dd" ${K}/>`+F(46,58)),
+apple:S(P("M60 36C30 26 18 56 26 78C34 98 50 100 60 94C70 100 86 98 94 78C102 56 90 26 60 36Z","#ff7b7b",60,66)+`<path d="M60 36q0-12 6-14" fill="none" ${K}/><path d="M64 30q14-12 26-2q-12 12-26 2z" fill="#8fcb6f" ${K}/>`),
+bread:S(P("M20 82Q14 42 60 42Q106 42 100 82Q100 98 86 98H34Q20 98 20 82Z","#f2b872",60,72)+`<path d="M44 48l-4 8M60 46v8M76 48l4 8" fill="none" ${K} stroke-width="2"/>`),
+milk:S(`<path d="M34 48L48 26H74L86 48Z" fill="#8ecdf0" ${K}/><rect x="34" y="48" width="52" height="56" rx="6" fill="#fff" ${K}/><rect x="35" y="86" width="50" height="16" rx="5" fill="#cfe9f7"/>`+F(60,68)),
+egg:S(P("M60 26C84 26 90 56 90 72C90 92 76 102 60 102C44 102 30 92 30 72C30 56 36 26 60 26Z","#fff8e6",60,68)),
+cheese:S(P("M14 88L98 48L106 92Z","#ffd45e",56,80)+`<circle cx="84" cy="76" r="5" fill="#f0b832"/><circle cx="72" cy="62" r="3.5" fill="#f0b832"/>`),
+banana:S(P("M26 36Q22 104 96 94Q104 88 98 80Q60 84 50 36Z","#ffe14d",64,78))};
+const pic=w=>ART[w[0]]||`<span>${w[1]}</span>`;
+const NAMES={A1:"เริ่มต้น",A2:"พื้นฐาน",B1:"กลาง",B2:"กลาง-สูง"};
+let lv="A1",Q=[],i=0,score=0,hinted=false,locked=false,key="";
+const $=s=>document.getElementById(s),app=$("app");
+const shuf=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[a[k],a[j]]=[a[j],a[k]]}return a};
+function best(k,v){try{if(v!==undefined){const o=+localStorage.getItem("b:"+k)||0;if(v>o)localStorage.setItem("b:"+k,v);return}return +localStorage.getItem("b:"+k)||0}catch(e){return 0}}
+function home(){
+ app.innerHTML=`<h1>🍊 Word Quest</h1><p class="sub">เรียนคำศัพท์อังกฤษตามกรอบ CEFR · ดูภาพแล้วเลือกคำตอบ</p>
+ <div class="tabs">${Object.keys(D).map(l=>`<button class="tab ${l==lv?"on":""}" data-l="${l}">${l}<small>${NAMES[l]}</small></button>`).join("")}</div>
+ <div class="grid">${Object.entries(D[lv]).map(([c,w])=>`<button class="cat" data-c="${c}"><span class="e">${w[0][1]}</span>${c}<br><small>${w.length} คำ${best(lv+c)?" · สูงสุด "+best(lv+c):""}</small></button>`).join("")}
+ <button class="cat" data-c="*"><span class="e">🎲</span>ผสมทุกหมวด<br><small>สุ่ม 10 คำ</small></button></div>`;
+ app.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{lv=b.dataset.l;home()});
+ app.querySelectorAll(".cat").forEach(b=>b.onclick=()=>start(b.dataset.c));
+}
+function start(c){
+ const pool=Object.values(D[lv]).flat();
+ key=lv+(c=="*"?"ผสม":c);
+ Q=shuf(c=="*"?pool:D[lv][c]).slice(0,10);i=0;score=0;quiz();
+}
+function quiz(){
+ hinted=false;locked=false;const w=Q[i];
+ const pool=Object.values(D[lv]).flat().filter(x=>x[0]!=w[0]);
+ const opts=shuf([w,...shuf(pool).slice(0,3)]);
+ app.innerHTML=`<div class="top"><button class="back" id="bk">← กลับ</button><span class="pill">⭐ ${score}</span><span class="pill">${i+1}/${Q.length}</span></div>
+ <div class="stage"><div class="tag"><span class="cl c1"></span><span class="cl c2"></span><div class="em">${pic(w)}</div><div class="hill"></div></div>
+ <button class="hint" id="hn">💡 ดูคำใบ้ (-5)</button></div>
+ <div class="hinttxt" id="ht"></div>
+ <div class="prog"><i style="width:${i/Q.length*100}%"></i></div>
+ <div class="opts">${opts.map((o,k)=>`<button class="opt" data-w="${o[0]}"><b>${k+1}</b>${o[0]}</button>`).join("")}</div>`;
+ $("bk").onclick=home;
+ $("hn").onclick=()=>{if(hinted||locked)return;hinted=true;score=Math.max(0,score-5);$("hn").disabled=true;$("ht").textContent="ความหมาย: "+w[2]+" · ขึ้นต้นด้วย “"+w[0][0]+"”";app.querySelector(".pill").textContent="⭐ "+score};
+ app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(b,w));
+}
+function pick(b,w){
+ if(locked)return;locked=true;
+ const ok=b.dataset.w==w[0];
+ if(ok){score+=10;b.classList.add("right")}else{b.classList.add("wrong");app.querySelectorAll(".opt").forEach(x=>{if(x.dataset.w==w[0])x.classList.add("right")})}
+ $("ht").textContent=w[0]+" = "+w[2];
+ setTimeout(()=>{i++;i<Q.length?quiz():result()},1200);
+}
+function result(){
+ best(key,score);const pct=score/(Q.length*10);
+ app.innerHTML=`<div class="res"><div class="big">${pct>.8?"🏆":pct>.5?"🎉":"💪"}</div><h2>${score} คะแนน</h2>
+ <p class="sub">${pct>.8?"สุดยอด!":pct>.5?"เก่งมาก!":"ลองอีกครั้งนะ"} · สูงสุด ${best(key)}</p>
+ <button class="btn" id="re">เล่นอีกครั้ง</button><button class="btn alt" id="hm">เลือกหมวดอื่น</button></div>`;
+ $("re").onclick=()=>{Q=shuf(Q);i=0;score=0;quiz()};$("hm").onclick=home;
+}
+document.addEventListener("keydown",e=>{const o=app.querySelectorAll(".opt");if(o.length&&e.key>="1"&&e.key<="4")o[e.key-1]?.click()});
+home();
+</script>
+</body>
+</html>
